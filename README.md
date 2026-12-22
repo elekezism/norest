@@ -11,7 +11,7 @@ No build step: the game is plain HTML, CSS and JavaScript modules, plus a bundle
 |---|---|
 | `data.mjs` | All skills, gear, blessings, items, prices, odds and text |
 | `core.mjs` | Rules of the climb, shop and levels. `TUNE` at the top sets the difficulty |
-| `scene.mjs` | The low-poly 3D world and the man, all built in code |
+| `scene.mjs` | Lays out and lights the 3D world from the Blender models; items and hazards are built in code |
 | `icons.mjs` | Icons for gear, blessings and items |
 | `vendor/` | three.js 0.170 (MIT licence), the 3D library |
 | `sound.mjs` | Music and sound effects |
