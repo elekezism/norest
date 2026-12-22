@@ -10,7 +10,7 @@ export class Run{
  constructor(save,{rnd=Math.random,on=()=>{}}={}){this.s=save;const M=MOUNTAINS[save.mount],h=save.start||0;
   Object.assign(this,{rnd,on,m:save.mount,M,h,f:0,t:0,earned:0,xp:0,bl:[],obj:{},ups:0,walked:0,leapQ:0,free:0,fat:0,fatPause:0,cps:0,guard:0,rebound:0,still:0,rain:0,vow:0,vowRise:0,vowFree:0,rush:0,rushBy:2,rushCost:1,mag:0,magX:false,sand:0,
    golden:0,goldenX:1,purse:0,swift:0,chili:0,chest:0,casts:0,doubled:0,last:null,store:0,wait:null,push:null,pushes:0,low:false,used:{},hit:false,over:null,carry:0,xpCarry:0,leapCarry:0,blood:0,blockedAt:-1,start:h,top:h,lastCp:h});
-  this.calc();this.fat=M.fatigue+h/25*this.e.fatigue;this.nat=this.fat;this.st=this.e.max;this.gen=h+4;this.nextHaz=h+24;this.fill();
+  this.calc();this.fat=M.fatigue+h/25*this.e.fatigue;this.st=this.e.max;this.gen=h+4;this.nextHaz=h+24;this.fill();
   if(this.x.startLeap)this.leap(this.x.startLeap);if(h)this.offer()}
  get pct(){return this.st/this.e.max}
  get zone(){return Math.min(3,Math.floor(this.h/ZONE))}
@@ -23,8 +23,8 @@ export class Run{
   const sp=(1+x.speed+x.speedPerShrine*this.cps+x.speedMissing*(1-share)+(this.swift>0?.3:0))*(this.rush>0?this.rushBy:1);
   this.e={max,sp:2*sp,cost:x.cost*(this.rush>0?this.rushCost:1)*(this.chili>0&&!this.free?1.2:1),fatigue:x.fatigue,earn:(1+x.earn+x.earnPerShrine*this.cps)*this.M.pay};
   if(this.st>max)this.st=max}
- // fatigue can be eased, but the height itself always keeps 60% of it
- ease(n){this.fat=Math.max(this.nat*.6,this.fat-n)}
+ // remove fatigue, always the full amount, down to none
+ ease(n){const was=Math.floor(this.fat);this.fat=Math.max(0,this.fat-n);this.on('calm',was-Math.floor(this.fat))}
  // cost of the next step: part effort, part time, so moving faster also saves stamina
  cost(){const f=Math.floor(this.fat);return 2*(1+.1*f+TUNE.bite*f*f)*this.e.cost*(.6+.4*2/this.e.sp)}
  heal(share,flat=0){const v=(share*this.e.max+flat)*(1+this.x.recovery),o=this.st+v-this.e.max;this.st=Math.min(this.e.max,this.st+v);if(o>0&&this.x.overheal)this.store=Math.min(this.store+o,this.x.overheal*this.e.max);this.on('heal',v)}
@@ -60,7 +60,7 @@ export class Run{
    if(x.doubleStep&&this.rnd()<x.doubleStep)this.leapQ++;for(const {fx,times} of due)if(fx.leap)this.leap(fx.leap*times);
    this.meet(this.h)}
   if(leap&&this.obj[this.h]){if((this.mag>0||x.autoAll)&&!this.obj[this.h].id)this.collect(this.h);else delete this.obj[this.h]}
-  if(this.fatPause>0)this.fatPause--;else if(this.h-this.start>x.fatigueAfter){this.fat+=this.e.fatigue/25;this.nat+=this.e.fatigue/25}
+  if(this.fatPause>0)this.fatPause--;else if(this.h-this.start>x.fatigueAfter){this.fat+=this.e.fatigue/25}
   if(fresh){let v=1;if(this.golden>0){this.golden--;v*=this.goldenX}if(this.purse>0){this.purse--;v*=2}this.pay(v);
    const xp=(1+x.xp)*this.M.xp+this.xpCarry,n=Math.floor(xp);this.xpCarry=xp-n;this.xp+=n;const u=addXp(this.s,this.m,n);if(u){this.ups+=u;this.calc();this.heal(.1);this.on('level')}}
   this.on('step',{leap});this.fill();
@@ -99,7 +99,7 @@ export class Run{
   if(this.x.castHeal)this.heal(this.x.castHeal);this.calc();this.on('cast',b);return true}
  longest(not){return this.bl.filter(b=>b!=not&&b.cd>0).sort((a,b)=>b.cd-a.cd)[0]}
  use(i){const id=this.s.items[i];if(!id||this.wait)return false;const it=ITEMS[id];
-  if(it.needs=='cooldown'&&!this.longest()||it.needs=='blessing'&&!this.bl.some(b=>b.rank<3))return false;
+  if(it.needs=='cooldown'&&!this.longest()||it.needs=='fatigue'&&this.fat<1||it.needs=='blessing'&&!this.bl.some(b=>b.rank<3))return false;
   this.s.items.splice(i,1);perform(this,it.do);this.calc();this.on('use',id);return true}
 
  // ---------- last push

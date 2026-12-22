@@ -20,6 +20,7 @@ const EVENTS={
  pay(d){fly('+'+d.n+({chest:' chest',guardian:' guardian beaten',unhurt:' unhurt'}[d.why]||''),d.why=='coin'?run.h+1:null,GOLD,d.why!='coin')},
  smash(d){sfx.smash();if(d.o.hp<1){world.show('smash',d.i,{size:.9,lift:36});fly('Smash!',d.i)}else{d.o.hit=1;world.burst(d.i,'#e8dcc8',10)}},
  hurt(d){sfx.hurt();shake=.35;world.play('hurt');fly('-'+Math.round(d),null,RED,1);tip('hurt','Tap hazards before he reaches them')},
+ calm(n){fly(n?`-${n} fatigue`:'No fatigue left',null,'#8fdcff',1)},
  gust(){sfx.hurt();shake=.2;world.play('hurt');fly('Blown back 3',null,'#cfe9ff',1)},
  block(){sfx.block();world.show('shield',null,{size:1.4});fly('Blocked',null,'#dfe9ee')},
  level(){sfx.level();world.show('ring',null,{size:1.5,time:.7});fly('Level up!',null,'#7fe0c4',1)},
@@ -64,7 +65,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 
 // ---------- playing
 const live=()=>view=='run'&&run&&!run.over&&!run.wait&&!paused;
-const cast=i=>{if(live()&&run.bl[i]&&!run.cast(i)){sfx.no();if(!(run.bl[i].cd>0))toast('Cast another blessing first')}if(run?.wait)render()},use=i=>{if(!live())return;if(!run.use(i))sfx.no();if(run.wait)render()};
+const cast=i=>{if(live()&&run.bl[i]&&!run.cast(i)){sfx.no();if(!(run.bl[i].cd>0))toast('Cast another blessing first')}if(run?.wait)render()},use=i=>{if(!live())return;if(!run.use(i)){sfx.no();if(ITEMS[S.items[i]]?.needs=='fatigue')toast('No fatigue to remove')}if(run.wait)render()};
 for(const [id,k,f] of [['bless','b',cast],['items','i',use]]){$(id).addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b){e.preventDefault();f(+b.dataset[k])}});$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!e.detail)f(+b.dataset[k])})}
 $('c').addEventListener('pointerdown',e=>{wake();if(!live())return;if(run.push&&run.push.t>.25)return run.pushTap();let best,bd=56;for(let i=run.h+1;i<run.h+15;i++)if(run.obj[i]){const p=world.spot(i),d=Math.hypot(p.x-e.clientX,p.y-e.clientY);if(d<bd){bd=d;best=i}}if(best)run.tap(best)});
 addEventListener('keydown',e=>{if(e.repeat)return;if(e.code=='Escape'&&view=='run'&&!run.wait&&!run.over){paused=!paused;return render()}if(!live())return;if(e.code=='Space'){e.preventDefault();if(run.push)return run.pushTap();for(let i=run.h+1;i<run.h+9;i++)if(run.obj[i])return run.tap(i)}else if(/^[1-4]$/.test(e.key))cast(+e.key-1)});

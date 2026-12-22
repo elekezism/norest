@@ -22,4 +22,6 @@ for(const s of [...C.INTRO,...Object.values(C.ENDINGS)])pic(`story/${s.picture}.
 for(const id in C.GEAR){const s=newSave();s.own[id]=3;s.gear[C.GEAR[id].slot]=id;const r=new Run(s,{rnd:()=>.5});for(let i=0;i<4e4&&!r.over;i++){if(r.wait=='shrine')r.choose(r.offers[0]);else if(r.wait=='evolve')r.evolve(1);r.bl.forEach((b,x)=>r.cast(x));r.tick(.05)}if(!r.over||!(r.top>5)||!isFinite(r.earned))bad.push(id+': test climb went wrong')}
 const old=tidy(fromV1({v:1,steps:50,own:{'0-1':2,'2-5':1},gear:[1,null,5,null],items:[0,11],sk:[[1,0,0,0,0,0,0],[],[],[],[]].map(x=>x.length?x:Array(7).fill(0)),shop:{}}));
 if(old.gear.shoes!='iron-boots'||old.gear.staff!='gods-finger'||old.items[1]!='broken-halo'||old.skills.body[0]!=1)bad.push('old save was read wrong');
+// removing fatigue must always take the full amount
+{const r=new Run(newSave(),{rnd:()=>.5});r.fat=5;r.ease(2);if(r.fat!=3)bad.push('fatigue: removing 2 from 5 left '+r.fat);r.ease(2);r.ease(2);if(r.fat!=0)bad.push('fatigue: did not reach 0')}
 console.log(bad.length?bad.join('\n')+`\n${bad.length} problem(s)`:`All good: ${Object.keys(C.GEAR).length} gear, ${Object.keys(C.ITEMS).length} items, ${Object.keys(C.BLESSINGS).length} blessings, ${Object.values(C.TREES).length*7} skills, ${Object.keys(C.REGIONS).length} regions.`);process.exit(bad.length?1:0);
