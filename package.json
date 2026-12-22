@@ -1,0 +1,1 @@
+{"name":"no-rest","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node balance.mjs","start":"python3 -m http.server 8080"}}
