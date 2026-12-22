@@ -2,7 +2,7 @@
 
 A browser roguelite. A man cursed by a mountain god climbs until he collapses, spends his steps, and climbs again.
 
-No build step: the game is plain HTML, CSS and JavaScript modules, plus a bundled copy of three.js.
+No build step: the game is plain HTML, CSS and JavaScript modules, with no libraries.
 
 - **Play locally:** `npm start`, then open http://localhost:8080
 - **Check the balance:** `npm test` lets bots play every build and prints how many climbs each mountain takes. Add a build name to test one, such as `node balance.mjs ember`.
@@ -11,21 +11,18 @@ No build step: the game is plain HTML, CSS and JavaScript modules, plus a bundle
 |---|---|
 | `data.mjs` | All skills, gear, blessings, items, prices, odds and text |
 | `core.mjs` | Rules of the climb, shop and levels. `TUNE` at the top sets the difficulty |
-| `scene.mjs` | Lays out and lights the 3D world from the Blender models; items and hazards are built in code |
+| `scene.mjs` | The isometric 2D world, the man, pickups and hazards |
 | `icons.mjs` | Icons for gear, blessings and items |
-| `vendor/` | three.js 0.170 (MIT licence), the 3D library |
 | `sound.mjs` | Music and sound effects |
 | `main.mjs` | Screens, controls and saving |
 
 Progress is saved in the player's own browser.
 
-## Models
+## Art
 
-The man and the canyon pieces are modelled, rigged and animated in Blender by the scripts in `blender/`.
+Everything is drawn in 2D by `scene.mjs`, in isometric projection. Buildings and stairs are painted once into small pictures and then copied each frame, which keeps the game light.
 
-- `blender/no-rest.blend`: the staged scene, to open and look around in
-- `blender/hero.py`: the man, his skeleton and the four animations (Climb, Idle, Kneel, Fallen)
-- `blender/kit.py`: steps, cliffs, plants, ruins and the shrine gate
-- `blender/export.py`: rebuilds `models/*.glb`, which the game loads (`pip install bpy`, then `python blender/export.py`)
+- `Z` holds the twelve colour palettes, one per region
+- `B` holds the buildings, `O` the pickups and hazards, and `Man` the climber
 
-Edits made by hand in the .blend are not picked up by `export.py`; change the scripts, or export a .glb over the files in `models/`.
+An earlier 3D version is in the git history. Its Blender sources are still in `blender/`; the game no longer uses them.

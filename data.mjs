@@ -34,7 +34,7 @@ export const BAGS=[['Cloth pouch',1,3,40],['Satchel',2,6,120],['Traveller\'s pac
 export const ITEMS=[['Rice Ball','Breath',0,'Restore 25 stamina'],['Ginseng Root','Breath',1,'Restore 30% stamina'],['Rope','Ward',0,'Block the next hazard'],['Warm Broth','Ward',1,'Remove 3 fatigue'],['Smoke Rocket','Stride',2,'Leap 30 steps'],['Liniment','Stride',0,'+30% speed for 50 steps'],['Chili Paste','Ember',0,'10 free steps, then +20% drain for 10'],['Demon Wine','Ember',2,'Drop to 10% stamina, next 40 steps free'],['Coin Purse','Fortune',0,'Next 50 steps earn double'],['Stolen Map','Fortune',1,'A chest waits at the next checkpoint'],['Incense','Faith',1,'Reset your longest cooldown'],['Broken Halo','Faith',3,'Evolve one blessing at once']];
 
 export const MOUNTS={
- earth:{n:'Earthly Mountain',zones:['Red Canyon','Pine Forest','Windy Ridge','Frozen Crown'],haz:['Loose rock','Wolf','Gale','Icefall'],cp:50,xp:1,pay:1},
+ earth:{n:'Earthly Mountain',zones:['Green Domes','Pine Forest','Windy Ridge','Frozen Crown'],haz:['Loose rock','Wolf','Gale','Icefall'],cp:50,xp:1,pay:1},
  heaven:{n:'Heaven Mount',zones:['Cloud Gate','Pearl Terraces','Hall of Winds','The Empty Throne'],haz:['Cloud gap','Cloud gap','Storm light','Judgement'],cp:100,xp:1,pay:1.5},
  hell:{n:'Hell Peak',zones:['Ash Fields','River of Coals','Bone Steps','The Red Throne'],haz:['Fire','Fire','Bone hand','Hellhound'],cp:50,xp:1,pay:2},
  god:{n:'The Last Stair',zones:['The First Lie','The Second Lie','The Third Lie','His Own Door'],haz:['Fire','Storm light','Hellhound','Judgement'],cp:50,xp:0,pay:3}};

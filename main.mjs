@@ -6,7 +6,7 @@ S=S?.v==1?{...C.newSave(),...S}:C.newSave();{const h=S.shop.hold;if(h)S.shop.hol
 S.set??={speed:1,sound:true};setSound(S.set.sound);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let run=null,view='title',tab='shop',tree=0,scene=0,paused=false,t=0,pose='walk',fallT=0,shake=0,trial=0,shown=1,result=null,pend=null,confirmReset=false;
-const cv=$('c');let G3;try{G3=stage(cv)}catch(e){document.body.insertAdjacentHTML('beforeend','<p class="nogl">No Rest needs 3D graphics (WebGL), which this browser has turned off.</p>');throw e}
+const cv=$('c');let G3;try{G3=stage(cv)}catch(e){document.body.insertAdjacentHTML('beforeend','<p class="nogl">No Rest could not draw its picture in this browser. Please try another one.</p>');throw e}
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const tag=x=>`<span class="tag" style="--t:${TAGS[x]}">${x}</span>`,RC=['#5f7c8a','#58c4dc','#4fb565','#c07ab8','#ffc93c'];
 
