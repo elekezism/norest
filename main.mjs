@@ -124,5 +124,6 @@ function frame(now){const dt=Math.min(.1,(now-prev)/1000);prev=now;t+=dt;
  G3.draw({m,pos,cp:MOUNTS[m].cp,obj:playing?run.obj:{},marks:mk,s:S,pose:playing?pose:idle?'walk':view=='intro'?'stand':'lie',t,trial,shake:shake&&!calm.matches,hide:view=='intro'&&scene==1,scene:view=='intro'&&scene==1?'eyes':'',
   fx:playing?{low:run.pct<.25&&!run.over,guard:run.guard>0,trail:run.leapQ>0||run.gale>0,aura:run.vow>0?'#ff6a3a':run.still>0?'#7fdcf0':run.free>0?'#ffc93c':null}:{}},dt);
  requestAnimationFrame(frame)}
-render();requestAnimationFrame(frame);
+$('ui').className='on';$('ui').innerHTML='<div class="title"><div><h1>No Rest</h1></div><p>Loading the mountain</p></div>';
+G3.ready.then(()=>{prev=performance.now();render();requestAnimationFrame(frame)},e=>{$('ui').innerHTML='<div class="title"><div><h1>No Rest</h1></div><p>The mountain did not load. Check your connection and reload the page.</p></div>';console.error(e)});
 if(location.hash=='#debug')window.game={G3,spot:G3.spot,get S(){return S},get run(){return run},render,act};
